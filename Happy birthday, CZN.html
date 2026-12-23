@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy birthday, CZN</title>
+<meta name="claude:search" content="A birthday surprise card. The visitor enters a code, pops balloons, blows out candles, cuts a cake and reads a letter. Playful plum and pink design.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#3b1247;--ink:#fff0f6;--pink:#ff6fae;--gold:#ffd166;--paper:#fff7ea;--dark:#3b1247;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.5 Fredoka,system-ui,sans-serif;text-align:center}
+section{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px}
+[hidden]{display:none!important}
+h1{margin:0;font-size:2.1rem;line-height:1.15}p{margin:0;max-width:32ch}
+button,input{font:600 1.1rem Fredoka,system-ui,sans-serif;border-radius:40px;border:0;padding:13px 26px}
+button{background:var(--pink);color:var(--dark);cursor:pointer}
+input{width:200px;text-align:center;letter-spacing:.4em;background:var(--paper);color:var(--dark)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#balloons{display:grid;grid-template-columns:repeat(3,80px);gap:28px 18px}
+.balloon{width:80px;height:100px;padding:0;border-radius:50%;background:var(--c);position:relative;box-shadow:inset -10px -12px 0 #0002}
+.balloon::after{content:"";position:absolute;left:39px;top:100%;width:2px;height:24px;background:var(--ink)}
+.balloon.pop{background:none;box-shadow:none;color:var(--gold);font-size:1.6rem}
+.balloon.pop::after{display:none}
+.cake{position:relative;width:240px;height:150px;margin-top:60px;background:linear-gradient(var(--paper) 30%,var(--pink) 30% 62%,var(--paper) 62% 70%,var(--pink) 70%);border-radius:18px 18px 8px 8px;transition:.6s}
+.candles{position:absolute;bottom:100%;left:0;right:0;display:flex;justify-content:space-evenly}
+.candle{width:44px;height:64px;padding:0;background:none;border-radius:0;position:relative}
+.candle::before{content:"";position:absolute;bottom:0;left:17px;width:10px;height:40px;background:var(--gold)}
+.candle::after{content:"";position:absolute;top:0;left:14px;width:16px;height:22px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ff9f43;box-shadow:0 0 18px #ffd166}
+.candle.out::after{display:none}
+.cake.cut{clip-path:polygon(0 -60%,48% -60%,48% 100%,0 100%,0 -60%,56% -60%,100% -60%,100% 100%,56% 100%,56% -60%)}
+.letter{background:var(--paper);color:var(--dark);font:600 1.5rem/1.45 Caveat,cursive;text-align:left;padding:28px;max-width:420px;width:100%;border-radius:6px;transform:rotate(-1deg)}
+.letter p{margin-bottom:14px}
+</style>
+</head>
+<body>
+<section id="s0">
+  <h1>A surprise for CZN</h1>
+  <p>Enter the secret code to open it.</p>
+  <input id="code" type="password" inputmode="numeric" maxlength="4" aria-label="Secret code">
+  <button id="open">Open my surprise</button>
+  <p id="msg" role="status"></p>
+</section>
+<section id="s1" hidden>
+  <h1>Happy birthday, CZN!</h1>
+  <p>Pop all six balloons.</p>
+  <div id="balloons"></div>
+  <button class="next" hidden>Bring out the cake</button>
+</section>
+<section id="s2" hidden>
+  <h1 id="title">Make a wish</h1>
+  <p id="hint">Tap each flame to blow it out.</p>
+  <div class="cake" id="cake"><div class="candles" id="candles"></div></div>
+  <button id="cut" hidden>Cut the cake</button>
+  <button class="next" id="read" hidden>Read your letter</button>
+</section>
+<section id="s3" hidden>
+  <div class="letter">
+    <p>Dear CZN,</p>
+    <p>Happy birthday! I hope today is full of good food, loud laughs and people who make you feel loved.</p>
+    <p>Thank you for being you. I’m really glad you’re in my life, and I hope this year is kind to you.</p>
+    <p>With love,<br>Your czn Ayesha</p>
+  </div>
+  <button id="again">Play it again</button>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+const show=n=>{for(let i=0;i<4;i++)$('s'+i).hidden=i!==n;scrollTo(0,0)};
+function unlock(){if($('code').value==='2312')show(1);else{$('msg').textContent='That code didn’t match. Try again.';$('code').value=''}}
+$('open').onclick=unlock;
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock()};
+let popped=0,out=0;
+['#ff6fae','#ffd166','#7bdff2','#b794f6','#ff8c61','#8be28b'].forEach((c,i)=>{
+  const b=document.createElement('button');b.className='balloon';b.style.setProperty('--c',c);b.setAttribute('aria-label','Balloon '+(i+1));
+  b.onclick=()=>{b.disabled=true;b.classList.add('pop');b.textContent='Pop!';if(++popped===6)document.querySelector('#s1 .next').hidden=false};
+  $('balloons').append(b)});
+for(let i=1;i<=4;i++){
+  const c=document.createElement('button');c.className='candle';c.setAttribute('aria-label','Blow out candle '+i);
+  c.onclick=()=>{c.disabled=true;c.classList.add('out');if(++out===4){$('hint').textContent='Wish made. Time for cake!';$('cut').hidden=false}};
+  $('candles').append(c)}
+document.querySelector('#s1 .next').onclick=()=>show(2);
+$('cut').onclick=()=>{$('cake').classList.add('cut');$('cut').hidden=true;$('read').hidden=false;$('title').textContent='Here’s your slice'};
+$('read').onclick=()=>show(3);
+$('again').onclick=()=>location.reload();
+</script>
+</body>
+</html>
